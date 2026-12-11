@@ -63,7 +63,23 @@ nav a:hover{color:var(--ink)}
 .widget{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:var(--s2);position:relative;overflow:hidden;will-change:transform}
 .hs .widget.in{transform:perspective(1000px) rotateX(calc(var(--my,0)*-4deg)) rotateY(calc(var(--mx,0)*6deg))}
 .w-day{color:var(--muted)}
-.clock{font-family:var(--serif);font-size:clamp(3.2rem,8vw,4.8rem);font-variant-numeric:tabular-nums;line-height:1;margin:.35rem 0 1.1rem;letter-spacing:-.02em}
+.clock{font-family:var(--serif);font-size:clamp(2.4rem,6vw,3.4rem);font-variant-numeric:tabular-nums;line-height:1;margin:.35rem 0 1.1rem;letter-spacing:-.02em;white-space:nowrap}
+.widget{display:grid;grid-template-columns:1fr auto;column-gap:clamp(14px,3vw,26px);align-items:center}
+.w-today{grid-column:1/-1}
+.aclock{--sz:clamp(138px,32vw,188px);--r:calc(var(--sz)/2 - 13px);width:var(--sz);height:var(--sz);position:relative;flex:none;transform-style:preserve-3d;transform:rotateX(calc(var(--my,0)*-9deg)) rotateY(calc(var(--mx,0)*11deg));filter:drop-shadow(0 22px 18px rgba(70,48,20,.30))}
+.aface{position:absolute;inset:0;border-radius:50%;transform-style:preserve-3d;background:radial-gradient(circle at 36% 30%,#fffdf6,#fffaf0 55%,#efe3cb 100%);border:1px solid var(--line);box-shadow:inset 0 0 0 6px #fff,inset 0 0 0 8px var(--deep),inset 0 -14px 24px rgba(70,48,20,.14),inset 0 10px 18px rgba(255,255,255,.9),0 6px 14px rgba(70,48,20,.18)}
+.aface::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from 210deg,var(--petrol),#2f7280,var(--gold),var(--petrol-d),var(--petrol));z-index:-1;transform:translateZ(-14px);box-shadow:0 18px 28px rgba(23,63,72,.35)}
+.aface::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.55),transparent 42%);transform:translateZ(46px)}
+.tick{position:absolute;left:50%;top:50%;width:3px;height:10px;border-radius:2px;background:var(--muted);opacity:.75;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r)*-1))}
+.tick.q{width:4px;height:14px;background:var(--petrol);opacity:1}
+.num{position:absolute;transform:translate(-50%,-50%) translateZ(10px);font-family:var(--serif);font-weight:700;font-size:clamp(.95rem,2.6vw,1.2rem);color:var(--ink)}
+.hand{position:absolute;left:50%;bottom:50%;border-radius:99px;transform-origin:50% 100%}
+.hand-h{width:7px;height:27%;margin-left:-3.5px;background:var(--ink);box-shadow:2px 3px 5px rgba(70,48,20,.35);transform:translateZ(18px) rotate(var(--hd,0deg))}
+.hand-m{width:5px;height:38%;margin-left:-2.5px;background:var(--petrol);box-shadow:2px 4px 6px rgba(70,48,20,.32);transform:translateZ(27px) rotate(var(--md,0deg))}
+.hand-s{width:2px;height:43%;margin-left:-1px;background:#c0392b;box-shadow:1px 3px 4px rgba(70,48,20,.3);transform:translateZ(36px) rotate(var(--sd,0deg))}
+.hand-s::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:16px;margin-left:-1px;background:#c0392b;border-radius:99px}
+.cap{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d488,var(--gold) 60%,#a87c24);box-shadow:0 3px 7px rgba(70,48,20,.45),inset 0 -2px 3px rgba(0,0,0,.25);transform:translateZ(44px)}
+@media (max-width:560px){.aclock{--sz:126px}.clock{font-size:2rem}.pill{font-size:.84rem;padding:.45rem .8rem}}
 .clock small{font-size:.38em;color:var(--muted);margin-left:.15em}
 .pill{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 1rem;border-radius:999px;font-weight:600;font-size:.95rem;background:rgba(47,143,91,.12);color:#1f6e43}
 .pill .dot{width:10px;height:10px;border-radius:50%;background:var(--open);animation:pulse 1.8s infinite}
@@ -237,9 +253,12 @@ html{scroll-behavior:auto}
 
 <div class="hs" id="hs">
 <aside class="widget tilt reveal" style="--d:.15s" aria-label="Aktuelle Uhrzeit und Öffnungsstatus">
+<div>
 <div class="w-day" id="wDay">&nbsp;</div>
 <div class="clock" id="clock" aria-hidden="true">--:--<small>:--</small></div>
 <div class="pill closed" id="pill"><span class="dot"></span><span id="pillText">Status wird geladen</span></div>
+</div>
+<div class="aclock" id="aclock" aria-hidden="true"><div class="aface" id="aface"><div class="hand hand-h"></div><div class="hand hand-m"></div><div class="hand hand-s"></div><div class="cap"></div></div></div>
 <div class="w-today"><span>Heute</span><b id="todayHours">--</b></div>
 </aside>
 <div class="float f1" data-k="kaffee" style="--z:30;--rot:-10deg" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#cup"/></svg></div>
@@ -418,6 +437,27 @@ document.querySelectorAll('#hoursTable tr').forEach(function(tr){tr.classList.to
 }
 tick();setInterval(tick,1000);
 
+/* Echte Analoguhr mit 3D-Tiefe (Berliner Zeit, weicher Sekundenzeiger) */
+var aface=$('#aface'),aclock=$('#aclock');
+for(var ti=0;ti<12;ti++){
+var tk=document.createElement('span');tk.className='tick'+(ti%3===0?' q':'');
+tk.style.setProperty('--a',(ti*30)+'deg');aface.appendChild(tk)}
+[12,3,6,9].forEach(function(nv){
+var a=nv%12/12*Math.PI*2,nm=document.createElement('span');nm.className='num';nm.textContent=nv;
+nm.style.left=(50+Math.sin(a)*36)+'%';nm.style.top=(50-Math.cos(a)*36)+'%';aface.appendChild(nm)});
+var bOffset=0;
+function syncOffset(){var b=berlin(),l=new Date();
+var diff=(b.h*3600+b.m*60+b.s)-(l.getHours()*3600+l.getMinutes()*60+l.getSeconds());
+if(diff>43200)diff-=86400;if(diff<-43200)diff+=86400;bOffset=diff*1000}
+syncOffset();setInterval(syncOffset,60000);
+function hands(){
+var t=new Date(Date.now()+bOffset),ms=t.getMilliseconds(),s=t.getSeconds()+ms/1000,
+m=t.getMinutes()+s/60,h=t.getHours()%12+m/60;
+aclock.style.setProperty('--sd',(s*6)+'deg');
+aclock.style.setProperty('--md',(m*6)+'deg');
+aclock.style.setProperty('--hd',(h*30)+'deg')}
+hands();
+
 /* Scroll-Einblenden */
 var items=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){
@@ -528,7 +568,7 @@ hs.style.setProperty('--mx',mx.toFixed(3));hs.style.setProperty('--my',my.toFixe
 var h=document.documentElement.scrollHeight-innerHeight;
 bar.style.transform='scaleX('+(h>0?sy/h:0).toFixed(4)+')';
 document.querySelector('header').classList.toggle('scrolled',sy>10);
-if(!reduce)motion3d(sy);
+if(!reduce){motion3d(sy);hands()}
 var d=tgt-ang;ang+=Math.abs(d)<.02?d:d*(reduce?1:.085);
 if(visible){place();
 var r=st.getBoundingClientRect();

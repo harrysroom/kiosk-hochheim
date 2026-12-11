@@ -6,12 +6,24 @@
 <title>Kiosk Hochheim Mitte | Pakete, Geldtransfer, Tabak &amp; mehr</title>
 <meta name="description" content="Kiosk Hochheim Mitte, Alte Malzfabrik 1, 65239 Hochheim am Main. UPS, DPD, Hermes, Western Union, Ria, Tabak, Getränke, Kaffee to go. Lange geöffnet.">
 <meta name="theme-color" content="#f4ecdd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5560'/%3E%3Cpath d='M14 26l4-12h28l4 12M14 26a6 6 0 0012 0 6 6 0 0012 0 6 6 0 0012 0M18 36v16h28V36' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://harrysroom.github.io/kiosk-hochheim/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kiosk Hochheim Mitte | Pakete, Geldtransfer, Tabak &amp; mehr">
+<meta property="og:description" content="Pakete, Geldtransfer und der tägliche Bedarf an einem Ort. Alte Malzfabrik 1, 65239 Hochheim am Main. Lange geöffnet.">
+<meta property="og:url" content="https://harrysroom.github.io/kiosk-hochheim/">
+<meta property="og:image" content="https://harrysroom.github.io/kiosk-hochheim/images/paket.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ConvenienceStore","name":"Kiosk Hochheim Mitte","url":"https://harrysroom.github.io/kiosk-hochheim/","telephone":"+496146607487","address":{"@type":"PostalAddress","streetAddress":"Alte Malzfabrik 1","postalCode":"65239","addressLocality":"Hochheim am Main","addressCountry":"DE"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"07:30","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"07:30","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"18:00"}]}
+</script>
 <style>
 :root{--cream:#f4ecdd;--deep:#eadfca;--paper:#fffaf0;--ink:#2a2420;--muted:#6f6558;--line:#e0d3ba;--petrol:#1f5560;--petrol-d:#173f48;--gold:#e3b04b;--open:#2f8f5b;--closed:#b4503f;--tint:#e8b27a;
 --s1:0 2px 6px rgba(70,48,20,.10),0 8px 18px rgba(70,48,20,.08);--s2:0 10px 24px rgba(70,48,20,.14),0 26px 50px rgba(70,48,20,.12);
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--pad:clamp(16px,4vw,32px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+::selection{background:var(--gold);color:var(--ink)}
 body{font-family:var(--sans);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
 background:radial-gradient(1200px 600px at 85% -10%,rgba(255,255,255,.75),transparent 60%),radial-gradient(900px 700px at -10% 40%,rgba(120,85,40,.14),transparent 65%),radial-gradient(900px 700px at 110% 85%,rgba(120,85,40,.16),transparent 65%),var(--cream);background-attachment:fixed}
 a{color:inherit}
@@ -22,7 +34,8 @@ h2{font-size:clamp(1.9rem,4.2vw,3rem);margin-bottom:.6rem}
 .lead{color:var(--muted);max-width:56ch;font-size:clamp(1rem,1.6vw,1.12rem)}
 section{padding:clamp(52px,8vw,112px) 0}
 #bar{position:fixed;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--petrol));transform:scaleX(0);transform-origin:0 50%;z-index:50}
-header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:rgba(244,236,221,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(224,211,186,.8)}
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:rgba(244,236,221,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(224,211,186,.8);transition:box-shadow .35s ease}
+header.scrolled{box-shadow:0 10px 30px rgba(70,48,20,.16)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{font-family:var(--serif);font-weight:700;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:.6rem}
 .brand i{width:30px;height:30px;border-radius:9px;background:var(--petrol);display:grid;place-items:center;box-shadow:var(--s1)}
@@ -47,7 +60,8 @@ nav a:hover{color:var(--ink)}
 .rating{display:flex;align-items:center;gap:.7rem;margin-top:1.8rem;color:var(--muted);font-size:.95rem}
 .stars{font-size:1.25rem;letter-spacing:2px;background:linear-gradient(90deg,#e0a526 84%,#d6c9b0 84%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hs{position:relative;padding:40px 0 48px;max-width:520px;width:100%;margin-inline:auto}
-.widget{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:var(--s2);position:relative}
+.widget{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:var(--s2);position:relative;overflow:hidden;will-change:transform}
+.hs .widget.in{transform:perspective(1000px) rotateX(calc(var(--my,0)*-4deg)) rotateY(calc(var(--mx,0)*6deg))}
 .w-day{color:var(--muted)}
 .clock{font-family:var(--serif);font-size:clamp(3.2rem,8vw,4.8rem);font-variant-numeric:tabular-nums;line-height:1;margin:.35rem 0 1.1rem;letter-spacing:-.02em}
 .clock small{font-size:.38em;color:var(--muted);margin-left:.15em}
@@ -68,7 +82,9 @@ transform:translate3d(calc(var(--mx,0)*var(--z)*1px),calc(var(--my,0)*var(--z)*1
 
 /* Leistungen */
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(14px,2vw,22px);margin-top:2.4rem;perspective:1400px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,30px);box-shadow:var(--s1);transform-style:preserve-3d;will-change:transform}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,30px);box-shadow:var(--s1);transform-style:preserve-3d;will-change:transform;overflow:hidden}
+.card::after,blockquote::after,.widget::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.34),transparent 62%)}
+.card:hover::after,blockquote:hover::after,.widget:hover::after{opacity:1}
 .card h3{font-size:1.45rem;margin:.9rem 0 .4rem}
 .card p{color:var(--muted);font-size:.98rem}
 .ico{width:46px;height:46px;border-radius:14px;background:var(--deep);display:grid;place-items:center}
@@ -79,8 +95,8 @@ transform:translate3d(calc(var(--mx,0)*var(--z)*1px),calc(var(--my,0)*var(--z)*1
 .parcel p{color:rgba(255,255,255,.86);max-width:32ch}
 .plate{position:absolute;right:-6%;top:50%;width:clamp(150px,30vw,300px);aspect-ratio:1;margin-top:calc(clamp(150px,30vw,300px)/-2);border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#efe5d0 70%,#d9cdb3);box-shadow:0 24px 40px rgba(0,0,0,.35),inset 0 -10px 20px rgba(70,48,20,.15);display:grid;place-items:center;padding:12%;transform:translateZ(60px)}
 .plate svg,.plate img{width:100%;height:auto;display:block}
-.logos{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem;position:relative;z-index:1;max-width:60%}
-.lt{position:relative;display:inline-flex;align-items:center;justify-content:center;height:clamp(50px,6vw,62px);padding:6px 14px;border-radius:14px;background:linear-gradient(#fff,#f6f1e6);box-shadow:0 8px 16px rgba(0,0,0,.22),inset 0 -2px 0 rgba(0,0,0,.05);overflow:hidden}
+.logos{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem;position:relative;z-index:1;max-width:100%}
+.lt{position:relative;display:inline-flex;align-items:center;justify-content:center;width:158px;max-width:calc(50% - .4rem);height:64px;flex:none;padding:6px 14px;border-radius:14px;background:#fff;box-shadow:0 8px 16px rgba(0,0,0,.22),inset 0 -2px 0 rgba(0,0,0,.05);overflow:hidden}
 .lt svg{height:100%;width:auto;display:block}
 .lt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6px 12px;background:#fff}
 .money{grid-column:span 2}.s3{grid-column:span 3}
@@ -98,6 +114,7 @@ transform:translate3d(calc(var(--mx,0)*var(--z)*1px),calc(var(--my,0)*var(--z)*1
 .it svg{filter:drop-shadow(0 16px 10px rgba(70,48,20,.28))}
 .it.ph{mix-blend-mode:multiply}
 .it.ph svg{filter:none}
+.it::after{content:"";position:absolute;left:16%;right:16%;bottom:-4%;height:18px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(70,48,20,.34),transparent 70%);opacity:var(--l,0);pointer-events:none}
 .it span{display:block;margin-top:.15rem;font-weight:700;font-size:.98rem;opacity:var(--l,0)}
 .info{position:relative;margin-top:.4rem}
 .info h3{font-size:clamp(1.6rem,3.2vw,2.3rem)}
@@ -115,7 +132,8 @@ td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 tr.today td{background:rgba(227,176,75,.22);font-weight:700}
 .note{color:var(--muted);font-size:.9rem;margin-top:1rem}
 .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);margin-top:2.4rem;perspective:1400px}
-blockquote{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,30px);box-shadow:var(--s1);display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;will-change:transform}
+blockquote{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,30px);box-shadow:var(--s1);display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;will-change:transform}
+blockquote .rstars{color:#e0a526;letter-spacing:3px;font-size:1rem}
 blockquote p{font-family:var(--serif);font-size:1.12rem;line-height:1.5}
 blockquote footer{font-size:.9rem;color:var(--muted)}
 .loc-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,72px);align-items:stretch}
@@ -132,8 +150,8 @@ footer.site small{display:block;margin-top:2rem;color:#a99d8a;font-size:.85rem;m
 .bar{display:none}
 
 /* Scroll-Einblenden */
-.js .reveal{opacity:0;transform:translateY(40px) scale(.98);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
-.js .reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(48px) scale(.98);filter:blur(5px);transition:opacity 1.15s cubic-bezier(.16,1,.3,1),transform 1.15s cubic-bezier(.16,1,.3,1),filter 1.15s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none;filter:none}
 .js .tilt.in{transition:transform .18s ease-out,box-shadow .2s;transition-delay:0s}
 .hours-wrap{perspective:1400px}
 .s3d{will-change:transform,rotate,translate}
@@ -145,7 +163,7 @@ footer.site small{display:block;margin-top:2rem;color:#a99d8a;font-size:.85rem;m
 .plate img{mix-blend-mode:multiply}
 @media (prefers-reduced-motion:reduce){.js .ch{opacity:1;transform:none;transition:none}}
 
-@media (max-width:1100px){.parcel .logos{max-width:56%}}
+@media (max-width:1100px){.parcel .logos{max-width:100%}}
 @media (max-width:900px){
 .hero{min-height:0}
 .hero-grid,.hours-wrap,.loc-grid{grid-template-columns:1fr}
@@ -166,8 +184,9 @@ nav ul{display:none}
 @media (min-width:1500px){html{font-size:112.5%}}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.js .reveal{opacity:1;transform:none;transition:none}
+.js .reveal{opacity:1;transform:none;filter:none;transition:none}
 .float,.plate,.pill .dot,.swap{animation:none}
+.hs .widget.in{transform:none}
 }
 </style>
 </head>
@@ -241,9 +260,9 @@ html{scroll-behavior:auto}
 <p>Pakete abholen oder versandfertig abgeben. Bei Fragen zur Abholfrist einfach kurz anrufen.</p>
 <!-- Echte Logos: Datei in den Ordner "logos" legen (ups.svg, dpd.svg, hermes.svg, westernunion.svg, ria.svg). Sie ersetzt dann automatisch das Logo hier. -->
 <div class="logos">
-<span class="lt"><svg viewBox="0 0 44 52" role="img" aria-label="UPS"><path d="M3 5c8 4 30 4 38 0v26c0 11-9 16-19 20C12 47 3 42 3 31z" fill="#351c15"/><path d="M3 5c8 4 30 4 38 0v8C33 17 11 17 3 13z" fill="#ffb500"/><text x="22" y="37" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" fill="#ffb500">ups</text></svg><img src="logos/ups.svg" alt="" onerror="this.remove()"></span>
-<span class="lt"><svg viewBox="0 0 92 52" role="img" aria-label="DPD"><rect x="2" y="6" width="88" height="40" rx="9" fill="#dc0032"/><rect x="2" y="6" width="88" height="18" rx="9" fill="#fff" opacity=".12"/><text x="46" y="35" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" letter-spacing="-1" fill="#fff">dpd</text></svg><img src="logos/dpd.svg" alt="" onerror="this.remove()"></span>
-<span class="lt"><svg viewBox="0 0 124 52" role="img" aria-label="Hermes"><text x="62" y="35" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="29" letter-spacing="-1" fill="#0d5eaa">Hermes</text><path d="M12 42c30-6 70-6 100 0" stroke="#00a3e0" stroke-width="3" fill="none" stroke-linecap="round"/></svg><img src="logos/hermes.svg" alt="" onerror="this.remove()"></span>
+<span class="lt"><svg viewBox="0 0 44 52" role="img" aria-label="UPS"><path d="M3 5c8 4 30 4 38 0v26c0 11-9 16-19 20C12 47 3 42 3 31z" fill="#351c15"/><path d="M3 5c8 4 30 4 38 0v8C33 17 11 17 3 13z" fill="#ffb500"/><text x="22" y="37" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" fill="#ffb500">ups</text></svg><img src="logos/ups.svg" alt="UPS Logo" loading="lazy" onerror="this.remove()"></span>
+<span class="lt"><svg viewBox="0 0 92 52" role="img" aria-label="DPD"><rect x="2" y="6" width="88" height="40" rx="9" fill="#dc0032"/><rect x="2" y="6" width="88" height="18" rx="9" fill="#fff" opacity=".12"/><text x="46" y="35" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" letter-spacing="-1" fill="#fff">dpd</text></svg><img src="logos/dpd.svg" alt="DPD Logo" loading="lazy" onerror="this.remove()"></span>
+<span class="lt"><svg viewBox="0 0 124 52" role="img" aria-label="Hermes"><text x="62" y="35" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="29" letter-spacing="-1" fill="#0d5eaa">Hermes</text><path d="M12 42c30-6 70-6 100 0" stroke="#00a3e0" stroke-width="3" fill="none" stroke-linecap="round"/></svg><img src="logos/hermes.svg" alt="Hermes Logo" loading="lazy" onerror="this.remove()"></span>
 </div>
 <div class="plate" data-k="paket" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#box"/></svg></div>
 </article>
@@ -253,8 +272,8 @@ html{scroll-behavior:auto}
 <h3>Geldtransfer</h3>
 <p>Geld senden und empfangen.</p>
 <div class="logos">
-<span class="lt"><svg viewBox="0 0 112 52" role="img" aria-label="Western Union"><rect x="2" y="6" width="108" height="40" rx="6" fill="#ffdd00"/><text x="56" y="26" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" fill="#111">WESTERN</text><text x="56" y="41" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" fill="#111">UNION</text></svg><img src="logos/westernunion.svg" alt="" onerror="this.remove()"></span>
-<span class="lt"><svg viewBox="0 0 84 52" role="img" aria-label="Ria"><path d="M6 14c14-8 46-8 72 0" stroke="#f26b21" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/><text x="42" y="38" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="32" letter-spacing="-1" fill="#f26b21">ria</text></svg><img src="logos/ria.svg" alt="" onerror="this.remove()"></span>
+<span class="lt"><svg viewBox="0 0 112 52" role="img" aria-label="Western Union"><rect x="2" y="6" width="108" height="40" rx="6" fill="#ffdd00"/><text x="56" y="26" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" fill="#111">WESTERN</text><text x="56" y="41" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" fill="#111">UNION</text></svg><img src="logos/westernunion.svg" alt="Western Union Logo" loading="lazy" onerror="this.remove()"></span>
+<span class="lt"><svg viewBox="0 0 84 52" role="img" aria-label="Ria"><path d="M6 14c14-8 46-8 72 0" stroke="#f26b21" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/><text x="42" y="38" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="32" letter-spacing="-1" fill="#f26b21">ria</text></svg><img src="logos/ria.svg" alt="Ria Logo" loading="lazy" onerror="this.remove()"></span>
 </div>
 </article>
 
@@ -313,9 +332,9 @@ html{scroll-behavior:auto}
 <h2 class="reveal">Das sagen Kunden</h2>
 <p class="lead reveal" style="--d:.1s">Auszüge aus Google-Rezensionen. Besonders oft gelobt: der freundliche Inhaber und der Paketservice.</p>
 <div class="reviews">
-<blockquote class="tilt reveal"><p>Ich verschicke hier regelmäßig DPD-Pakete. Der Inhaber ist nett und alles geht recht flott.</p><footer>Mu Fasa, Google Local Guide</footer></blockquote>
-<blockquote class="tilt reveal" style="--d:.1s"><p>Hervorragender, freundlicher Service bei der Paketzustellung. Nach einer Nachricht aus dem Urlaub wurde mein Paket länger aufbewahrt.</p><footer>Thomas Probst, Google Local Guide</footer></blockquote>
-<blockquote class="tilt reveal" style="--d:.2s"><p>Liebe Leute, die sich wirklich um ihre Kunden kümmern. Man findet dort sogar tolle indische Gewürze.</p><footer>Bee Happy, Google Local Guide</footer></blockquote>
+<blockquote class="tilt reveal"><div class="rstars" aria-label="5 von 5 Sternen">★★★★★</div><p>Ich verschicke hier regelmäßig DPD-Pakete. Der Inhaber ist nett und alles geht recht flott.</p><footer>Mu Fasa, Google Local Guide</footer></blockquote>
+<blockquote class="tilt reveal" style="--d:.1s"><div class="rstars" aria-label="5 von 5 Sternen">★★★★★</div><p>Hervorragender, freundlicher Service bei der Paketzustellung. Nach einer Nachricht aus dem Urlaub wurde mein Paket länger aufbewahrt.</p><footer>Thomas Probst, Google Local Guide</footer></blockquote>
+<blockquote class="tilt reveal" style="--d:.2s"><div class="rstars" aria-label="5 von 5 Sternen">★★★★★</div><p>Liebe Leute, die sich wirklich um ihre Kunden kümmern. Man findet dort sogar tolle indische Gewürze.</p><footer>Bee Happy, Google Local Guide</footer></blockquote>
 </div>
 </div>
 </section>
@@ -343,7 +362,8 @@ html{scroll-behavior:auto}
 <div class="wrap">
 <div class="cols">
 <div><h3>Kiosk Hochheim Mitte</h3><p>Alte Malzfabrik 1<br>65239 Hochheim am Main<br><a href="tel:+496146607487">06146 6077487</a></p></div>
-<div><h3>Impressum</h3><p>[Name des Inhabers]<br>[Straße und Hausnummer, PLZ Ort]<br>[E-Mail-Adresse]</p></div>
+<!-- Impressum vervollständigen: Name des Inhabers und E-Mail-Adresse ergänzen. -->
+<div><h3>Impressum</h3><p>Kiosk Hochheim Mitte<br>Alte Malzfabrik 1<br>65239 Hochheim am Main<br>Telefon: <a href="tel:+496146607487">06146 6077487</a></p></div>
 </div>
 <small>Datenschutz: Diese Seite setzt keine Cookies und speichert keine Daten. Beim Laden der eingebetteten Karte wird eine Verbindung zu Google Maps aufgebaut, dabei kann Google Daten wie die IP-Adresse erhalten.<br>© 2026 Kiosk Hochheim Mitte</small>
 </div>
@@ -410,6 +430,7 @@ if(!reduce)document.querySelectorAll('.tilt').forEach(function(el){
 el.addEventListener('pointermove',function(e){
 if(e.pointerType!=='mouse')return;
 var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+el.style.setProperty('--gx',((x+.5)*100)+'%');el.style.setProperty('--gy',((y+.5)*100)+'%');
 el.style.transform='perspective(900px) rotateX('+(-y*9)+'deg) rotateY('+(x*11)+'deg) translateY(-4px)';
 el.style.boxShadow='0 24px 50px rgba(70,48,20,.24)'});
 el.addEventListener('pointerleave',function(){el.style.transform='';el.style.boxShadow=''})});
@@ -428,7 +449,7 @@ scene.insertAdjacentHTML('beforeend','<button class="it" aria-label="'+p.n+'"><s
 var cards=scene.querySelectorAll('.it');
 cards.forEach(function(c,i){photo(c,P[i].k)});
 
-var ang=0,tgt=0,dragging=false,moved=0,lastX=0,vel=0,visible=true,timer;
+var ang=0,tgt=0,dragging=false,moved=0,lastX=0,vel=0,visible=true,paused=false,timer;
 function place(){
 var W=scene.clientWidth,H=scene.clientHeight,Rx=Math.min(W*.36,330),Ry=H*.24;
 for(var i=0;i<N;i++){
@@ -446,7 +467,11 @@ st.style.setProperty('--tint',p.t);
 big.textContent=p.b;$('#nm').textContent=p.n;$('#ds').textContent=p.d;
 if(!reduce){pulse(big);pulse(info)}}
 function go(n){tgt=Math.round(tgt/STEP)*STEP+n*STEP;setActive();restart()}
-function restart(){clearInterval(timer);if(!reduce)timer=setInterval(function(){if(visible&&!dragging)go(1)},4800)}
+function restart(){clearInterval(timer);if(!reduce)timer=setInterval(function(){if(visible&&!dragging&&!paused)go(1)},5600)}
+st.addEventListener('pointerenter',function(){paused=true});
+st.addEventListener('pointerleave',function(){paused=false});
+st.addEventListener('focusin',function(){paused=true});
+st.addEventListener('focusout',function(){paused=false});
 cards.forEach(function(c,i){c.addEventListener('click',function(){
 if(moved>6)return;
 var front=((Math.round(tgt/STEP)%N)+N)%N,d=((i-front+N+Math.floor(N/2))%N)-Math.floor(N/2);
@@ -502,6 +527,7 @@ hs.style.setProperty('--sy',Math.min(sy,900).toFixed(1));
 hs.style.setProperty('--mx',mx.toFixed(3));hs.style.setProperty('--my',my.toFixed(3));
 var h=document.documentElement.scrollHeight-innerHeight;
 bar.style.transform='scaleX('+(h>0?sy/h:0).toFixed(4)+')';
+document.querySelector('header').classList.toggle('scrolled',sy>10);
 if(!reduce)motion3d(sy);
 var d=tgt-ang;ang+=Math.abs(d)<.02?d:d*(reduce?1:.085);
 if(visible){place();
